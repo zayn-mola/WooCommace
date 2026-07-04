@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Screen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&family=Fira+Code:wght@300..700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+      @import "tailwindcss";
+      @theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-tertiary: var(--tertiary);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-destructive: var(--destructive);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --font-family-sans: var(--font-sans);
+        --font-family-heading: var(--font-heading);
+        --font-family-mono: var(--font-mono);
+      }
+      :root { --background: #faf8f5;
+        --foreground: #111111;
+        --primary: #b83b1d;
+        --primary-foreground: #ffffff;
+        --secondary: #f5ede3;
+        --secondary-foreground: #111111;
+        --tertiary: #b83b1d;
+        --muted: #E3E1DE;
+        --muted-foreground: #7A7978;
+        --accent: #EFDAD2;
+        --accent-foreground: #111111;
+        --card: #ffffff;
+        --card-foreground: #111111;
+        --destructive: #EF4444;
+        --border: #e7e3dc;
+        --input: #e7e3dc;
+        --ring: #b83b1d;
+        --radius: 0.75rem;
+        --font-sans: Inter, sans-serif;
+        --font-heading: Inter, sans-serif;
+        --font-mono: JetBrains Mono, monospace;
+        --shadow-offset-x: 0;
+        --shadow-offset-y: 10;
+        --shadow-blur: 30;
+        --shadow-spread: -8;
+        --shadow-color: rgba(15, 23, 42, 0.12); }
+    </style>
+    <style>
+      .brand-gradient { background-image: linear-gradient(135deg, var(--primary), var(--accent)); }
+      .shadow-theme {
+        box-shadow:
+          calc(var(--shadow-offset-x, 0) * 1px) calc(var(--shadow-offset-y, 10) * 1px)
+          calc(var(--shadow-blur, 30) * 1px) calc(var(--shadow-spread, -8) * 1px)
+          var(--shadow-color, rgba(15, 23, 42, 0.12));
+      }
+    </style>
+  </head>
+  <body>
+<div class="min-h-screen w-full bg-background flex flex-col relative text-foreground font-sans antialiased">
+  <!-- Top Announcement Bar -->
+  <div class="bg-foreground text-primary-foreground text-xs py-2 px-6 flex justify-between items-center tracking-wide border-b border-neutral-800">
+    <div>Summer Sale For All Swim Suits And Free Express Delivery - <span class="text-[#f4a430] font-semibold">OFF 50%!</span></div>
+    <div class="flex items-center gap-6">
+      <div class="flex items-center gap-1 cursor-pointer">
+        <span>ENG</span>
+        <iconify-icon icon="lucide:chevron-down" class="text-xs"></iconify-icon>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="#" class="hover:text-primary transition-colors"><iconify-icon icon="lucide:twitter" class="text-sm"></iconify-icon></a>
+        <a href="#" class="hover:text-primary transition-colors"><iconify-icon icon="lucide:facebook" class="text-sm"></iconify-icon></a>
+        <a href="#" class="hover:text-primary transition-colors"><iconify-icon icon="lucide:instagram" class="text-sm"></iconify-icon></a>
+        <a href="#" class="hover:text-primary transition-colors"><iconify-icon icon="lucide:bookmark" class="text-sm"></iconify-icon></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="bg-background border-b border-border py-4 px-6 md:px-12 flex flex-col lg:flex-row items-center justify-between gap-4">
+    <!-- Logo -->
+    <div class="flex items-center gap-1 cursor-pointer">
+      <span class="font-serif text-3xl font-bold tracking-tight text-foreground">RetroSpace</span>
+      <span class="text-primary text-xl font-bold -mt-3">✦</span>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="flex items-center w-full max-w-2xl bg-background rounded-full border border-border overflow-hidden">
+      <div class="px-5 py-3 text-sm text-foreground font-medium border-r border-border flex items-center gap-1 cursor-pointer hover:bg-neutral-50">
+        All Categories
+        <iconify-icon icon="lucide:chevron-down" class="text-xs"></iconify-icon>
+      </div>
+      <input type="text" placeholder="Search for products..." class="w-full bg-transparent px-4 py-3 text-sm outline-none placeholder-muted-foreground" />
+      <button class="bg-primary text-primary-foreground p-3 rounded-full m-1 hover:opacity-90 transition-opacity flex items-center justify-center">
+        <iconify-icon icon="lucide:search" class="text-lg"></iconify-icon>
+      </button>
+    </div>
+
+    <!-- Right Utilities -->
+    <div class="flex items-center gap-6 text-sm text-foreground font-medium">
+      <a href="#" class="flex items-center gap-2 hover:text-primary transition-colors">
+        <iconify-icon icon="lucide:heart" class="text-lg"></iconify-icon>
+        <span>Wishlist</span>
+      </a>
+      <a href="#" class="flex items-center gap-2 hover:text-primary transition-colors">
+        <iconify-icon icon="lucide:user" class="text-lg"></iconify-icon>
+        <span>Account</span>
+      </a>
+      <a href="#" class="flex items-center gap-2 hover:text-primary transition-colors">
+        <div class="relative">
+          <iconify-icon icon="lucide:shopping-cart" class="text-lg"></iconify-icon>
+          <span class="absolute -top-1.5 -right-1.5 bg-primary text-primary-foreground text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </div>
+        <span>Cart (0)</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="bg-background border-b border-border px-6 md:px-12 py-3.5 flex items-center justify-between">
+    <div class="flex items-center gap-8">
+      <button class="flex items-center justify-center text-foreground hover:text-primary">
+        <iconify-icon icon="lucide:menu" class="text-2xl"></iconify-icon>
+      </button>
+      <div class="hidden lg:flex items-center gap-8 text-sm font-medium">
+        <a href="#" class="text-primary flex items-center gap-1">Home <iconify-icon icon="lucide:chevron-down" class="text-xs"></iconify-icon></a>
+        <a href="#" class="hover:text-primary transition-colors flex items-center gap-1">Shop <iconify-icon icon="lucide:chevron-down" class="text-xs"></iconify-icon></a>
+        <a href="#" class="hover:text-primary transition-colors flex items-center gap-1">Product <iconify-icon icon="lucide:chevron-down" class="text-xs"></iconify-icon></a>
+        <a href="#" class="hover:text-primary transition-colors flex items-center gap-1">Pages <iconify-icon icon="lucide:chevron-down" class="text-xs"></iconify-icon></a>
+        <a href="#" class="hover:text-primary transition-colors flex items-center gap-1">Blog <iconify-icon icon="lucide:chevron-down" class="text-xs"></iconify-icon></a>
+        <a href="#" class="hover:text-primary transition-colors flex items-center gap-1">Elements <iconify-icon icon="lucide:chevron-down" class="text-xs"></iconify-icon></a>
+        <a href="#" class="hover:text-primary transition-colors">Buy RetroSpace!</a>
+      </div>
+    </div>
+    <div class="text-sm font-medium text-foreground">
+      Hotline: <span class="font-bold text-foreground">(+100) 123 456 7890</span>
+    </div>
+  </nav>
+
+  <!-- Hero & Spotlight Section Grid -->
+  <main class="flex-1 p-6 md:p-10 max-w-[1600px] mx-auto w-full flex flex-col gap-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Left Hero Banner (8 cols) -->
+      <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 bg-background rounded-2xl overflow-hidden relative min-h-[500px]">
+        <!-- Hero Text -->
+        <div class="p-8 md:p-12 flex flex-col justify-between z-10">
+          <div class="space-y-6">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-foreground leading-[1.1] tracking-tight">
+              Bring the<br>Classic Look<br>Back.
+            </h1>
+            <p class="text-neutral-600 text-sm md:text-base max-w-xs leading-relaxed">
+              Explore our handpicked vintage collections and timeless pieces.
+            </p>
+            <button class="bg-foreground hover:bg-neutral-800 text-primary-foreground font-medium text-sm py-3.5 px-8 rounded-full inline-flex items-center gap-2 transition-all">
+              Shop Now
+              <iconify-icon icon="lucide:arrow-right" class="text-base"></iconify-icon>
+            </button>
+          </div>
+
+          <!-- Social Proof -->
+          <div class="flex items-center gap-3 mt-8 md:mt-0">
+            <div class="flex -space-x-2">
+              <img src="https://randomuser.me/api/portraits/men/12.jpg" alt="Customer" class="w-9 h-9 rounded-full border-2 border-border object-cover" />
+              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Customer" class="w-9 h-9 rounded-full border-2 border-border object-cover" />
+              <img src="https://randomuser.me/api/portraits/men/44.jpg" alt="Customer" class="w-9 h-9 rounded-full border-2 border-border object-cover" />
+              <div class="w-9 h-9 rounded-full bg-accent border-2 border-border flex items-center justify-center text-xs font-bold text-primary">+</div>
+            </div>
+            <div class="text-xs text-neutral-600">
+              <span class="font-bold text-foreground">2K+ Happy</span><br>Customers
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Image (Vintage Record Player) -->
+        <div class="relative h-full min-h-[300px] md:min-h-full overflow-hidden">
+          <img src="https://uxmagic.blob.core.windows.net/public/agent-images/vintage-record-player-1783166573815-z23q62typhh.png" alt="Vintage Suitcase Record Player" class="absolute inset-0 w-full h-full object-cover" />
+          
+          <!-- Decorative Retro Collection Badge -->
+          <div class="absolute bottom-8 left-8 bg-transparent w-24 h-24 border border-dashed border-border/40 rounded-full flex items-center justify-center animate-spin-slow">
+            <span class="text-[9px] text-primary-foreground/80 font-mono tracking-widest uppercase text-center p-2">Retro Collection •</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Deal of Day & Stats (4 cols) -->
+      <div class="lg:col-span-4 flex flex-col gap-6">
+        <!-- Deal of the Day Card -->
+        <div class="bg-secondary rounded-2xl p-8 flex flex-col justify-between relative overflow-hidden min-h-[320px] group">
+          <div class="z-10">
+            <span class="text-xs font-bold uppercase tracking-wider text-neutral-600">Deal of the Day</span>
+            <h3 class="text-2xl font-serif font-bold text-foreground mt-3 mb-1">Classic Sunglasses</h3>
+            <div class="flex items-baseline gap-2 mb-6">
+              <span class="text-xl font-bold text-foreground">$49.00</span>
+              <span class="text-sm text-neutral-500 line-through">$89.00</span>
+            </div>
+            <button class="bg-foreground hover:bg-neutral-800 text-primary-foreground font-medium text-xs py-2.5 px-5 rounded-full transition-all">
+              Shop Now
+            </button>
+          </div>
+
+          <!-- Product Image & Badge -->
+          <div class="absolute right-0 bottom-0 w-1/2 h-full flex items-end justify-end p-4">
+            <div class="relative w-full h-4/5">
+              <img src="https://uxmagic.blob.core.windows.net/public/agent-images/retro-sunglasses-1783166582597-vyohos0ka08.png" alt="Classic Tortoise Sunglasses" class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-300" />
+              <!-- Sale Badge -->
+              <div class="absolute -top-2 right-2 bg-primary text-primary-foreground text-xs font-bold w-11 h-11 rounded-full flex items-center justify-center shadow-md">
+                -50%
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-2 gap-4">
+          <!-- Stat 1 -->
+          <div class="bg-background border border-border rounded-xl p-5 flex flex-col items-center text-center">
+            <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-foreground mb-3">
+              <iconify-icon icon="lucide:shopping-cart" class="text-lg"></iconify-icon>
+            </div>
+            <span class="text-xl md:text-2xl font-serif font-bold text-foreground">12K+</span>
+            <span class="text-xs text-neutral-500 mt-1">Products Available</span>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="bg-background border border-border rounded-xl p-5 flex flex-col items-center text-center">
+            <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-foreground mb-3">
+              <iconify-icon icon="lucide:user" class="text-lg"></iconify-icon>
+            </div>
+            <span class="text-xl md:text-2xl font-serif font-bold text-foreground">8K+</span>
+            <span class="text-xs text-neutral-500 mt-1">Happy Customers</span>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="bg-background border border-border rounded-xl p-5 flex flex-col items-center text-center">
+            <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-foreground mb-3">
+              <iconify-icon icon="lucide:globe" class="text-lg"></iconify-icon>
+            </div>
+            <span class="text-xl md:text-2xl font-serif font-bold text-foreground">24+</span>
+            <span class="text-xs text-neutral-500 mt-1">Countries Worldwide</span>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="bg-background border border-border rounded-xl p-5 flex flex-col items-center text-center">
+            <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-foreground mb-3">
+              <iconify-icon icon="lucide:bookmark" class="text-lg"></iconify-icon>
+            </div>
+            <span class="text-xl md:text-2xl font-serif font-bold text-foreground">15+</span>
+            <span class="text-xs text-neutral-500 mt-1">Awards Winning</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Category Cards Row -->
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mt-4">
+      <!-- Accessories -->
+      <div class="bg-primary text-primary-foreground rounded-2xl p-6 flex flex-col justify-between min-h-[220px] relative overflow-hidden group cursor-pointer">
+        <div class="z-10">
+          <h4 class="text-xl font-serif font-bold leading-tight">Accessories</h4>
+          <span class="text-xs opacity-90 inline-flex items-center gap-1 mt-2 hover:underline">
+            Explore Now <iconify-icon icon="lucide:arrow-right" class="text-[10px]"></iconify-icon>
+          </span>
+        </div>
+        <div class="absolute right-[-10px] bottom-[-10px] w-3/5 h-3/5 flex items-end justify-end">
+          <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=300&q=80" alt="Leather Bag" class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-300" />
+        </div>
+      </div>
+
+      <!-- Retro Camera -->
+      <div class="bg-secondary text-foreground rounded-2xl p-6 flex flex-col justify-between min-h-[220px] relative overflow-hidden group cursor-pointer">
+        <div class="z-10">
+          <h4 class="text-xl font-serif font-bold leading-tight">Retro Camera</h4>
+          <span class="text-xs text-neutral-600 inline-flex items-center gap-1 mt-2 hover:underline">
+            Explore Now <iconify-icon icon="lucide:arrow-right" class="text-[10px]"></iconify-icon>
+          </span>
+        </div>
+        <div class="absolute right-[-10px] bottom-[-10px] w-3/5 h-3/5 flex items-end justify-end">
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=300&q=80" alt="Retro Camera" class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-300" />
+        </div>
+      </div>
+
+      <!-- Vinyl Records -->
+      <div class="bg-[#8F9779] text-primary-foreground rounded-2xl p-6 flex flex-col justify-between min-h-[220px] relative overflow-hidden group cursor-pointer">
+        <div class="z-10">
+          <h4 class="text-xl font-serif font-bold leading-tight">Vinyl Records</h4>
+          <span class="text-xs opacity-90 inline-flex items-center gap-1 mt-2 hover:underline">
+            Explore Now <iconify-icon icon="lucide:arrow-right" class="text-[10px]"></iconify-icon>
+          </span>
+        </div>
+        <div class="absolute right-[-10px] bottom-[-10px] w-3/5 h-3/5 flex items-end justify-end">
+          <img src="https://images.unsplash.com/photo-1539625319135-8d3f21887c52?auto=format&fit=crop&w=300&q=80" alt="Vinyl Record" class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-300" />
+        </div>
+      </div>
+
+      <!-- Classic Watches -->
+      <div class="bg-accent text-foreground rounded-2xl p-6 flex flex-col justify-between min-h-[220px] relative overflow-hidden group cursor-pointer">
+        <div class="z-10">
+          <h4 class="text-xl font-serif font-bold leading-tight">Classic Watches</h4>
+          <span class="text-xs text-neutral-600 inline-flex items-center gap-1 mt-2 hover:underline">
+            Explore Now <iconify-icon icon="lucide:arrow-right" class="text-[10px]"></iconify-icon>
+          </span>
+        </div>
+        <div class="absolute right-[-10px] bottom-[-10px] w-3/5 h-3/5 flex items-end justify-end">
+          <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=300&q=80" alt="Classic Watch" class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-300" />
+        </div>
+      </div>
+
+      <!-- Reading Essentials -->
+      <div class="bg-border text-foreground rounded-2xl p-6 flex flex-col justify-between min-h-[220px] relative overflow-hidden group cursor-pointer">
+        <div class="z-10">
+          <h4 class="text-xl font-serif font-bold leading-tight">Reading Essentials</h4>
+          <span class="text-xs text-neutral-600 inline-flex items-center gap-1 mt-2 hover:underline">
+            Explore Now <iconify-icon icon="lucide:arrow-right" class="text-[10px]"></iconify-icon>
+          </span>
+        </div>
+        <div class="absolute right-[-10px] bottom-[-10px] w-3/5 h-3/5 flex items-end justify-end">
+          <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=300&q=80" alt="Books" class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-300" />
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body></html>
